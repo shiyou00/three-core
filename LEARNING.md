@@ -22,12 +22,18 @@
 | 相机类型对比 | `src/examples/basic/cameraComparison.js` | 同时创建 `PerspectiveCamera` 与 `OrthographicCamera`，展示两者视锥差异，并结合键盘事件在运行时切换。 |
 | 欧拉角与旋转 | `src/examples/basic/eulerRotationStudy.js` | 深入理解欧拉角（Euler）和 `rotation` 属性：x/y/z 三个轴的旋转、旋转顺序（order）的影响、弧度与度的转换、通过 GUI 实时调整旋转角度、坐标轴辅助线帮助理解旋转方向。 |
 | Group 层级模型 | `src/examples/basic/groupHierarchyStudy.js` | 深入理解 Group（组）和层级模型：Group 的基本概念、嵌套 Group 的层级结构、Group 的变换操作（位置、旋转、缩放）、父子关系的变换影响、通过 Group 组织复杂模型（如机器人手臂）。 |
+| UV 坐标与纹理贴图 | `src/examples/basic/uvTextureStudy.js` | 深入理解 UV 坐标和纹理贴图：UV 坐标的基本概念（0-1 范围）、如何设置和修改 UV 坐标、纹理贴图的加载和使用、纹理的重复（repeat）、偏移（offset）、旋转（rotation）等属性、不同几何体的 UV 坐标分布、通过 GUI 实时调整纹理参数。 |
+| GLTF 模型加载 | `src/examples/basic/gltfLoaderStudy.js` | 深入理解 GLTF 模型加载：GLTF 格式的基本概念、使用 GLTFLoader 加载模型、模型加载的异步处理、模型的显示和定位、模型的动画播放（AnimationMixer）、模型的材质和纹理、通过 GUI 控制模型位置、旋转、缩放和动画。 |
+| PBR 材质进阶 | `src/examples/basic/pbrMaterialStudy.js` | 学习 PBR 材质高级特性：纹理贴图、环境贴图、MeshPhysicalMaterial 清漆层 (clearcoat)、透光率 (transmission)、厚度 (thickness)、衰减 (attenuation)；创建多个对比球体并加载外部 GLTF 模型 (KnightCharacter.gltf)，实战演练材质替换与参数调优。 |
 
 **要点：**
 - `useMemo` + 示例数组管理场景切换。
 - 动画中记得 `cancelAnimationFrame` 与销毁几何/材质。
 - 欧拉角使用弧度制，`Math.PI` 等于 180 度；旋转顺序（order）会影响最终结果；注意万向锁问题，复杂旋转建议使用四元数。
 - Group 是 Object3D 的子类，可以包含多个子对象；Group 的变换会应用到所有子对象；Group 可以嵌套形成层级结构；使用 Group 可以方便地组织和管理复杂的场景。
+- UV 坐标是 2D 坐标，范围通常是 0-1，用于将纹理映射到几何体表面；U 轴对应纹理的水平方向，V 轴对应纹理的垂直方向；每个顶点都有对应的 UV 坐标，决定纹理在顶点处的采样位置；可以通过修改 UV 坐标实现纹理的拉伸、重复、翻转等效果。
+- GLTF 是 Khronos Group 开发的 3D 模型格式，广泛用于 Web 3D 应用；GLTFLoader 用于加载 .gltf 和 .glb 格式的模型文件；模型加载是异步的，需要使用 Promise 或回调函数处理；GLTF 模型可以包含网格、材质、纹理、动画等多种资源；可以使用 AnimationMixer 播放模型中的动画。
+- MeshPhysicalMaterial 支持 clearcoat、transmission、thickness 等高级属性，可模拟汽车油漆、玻璃、水晶等材质；环境贴图 (scene.environment) 能显著提升 PBR 材质的反射/折射真实感；PMREMGenerator 可将 equirect 纹理转换为环境贴图。
 
 ---
 

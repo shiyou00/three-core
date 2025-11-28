@@ -18,6 +18,9 @@ import { orbitControlsStudy } from './basic/orbitControlsStudy';
 import { guiShowcase } from './basic/guiShowcase';
 import { eulerRotationStudy } from './basic/eulerRotationStudy';
 import { groupHierarchyStudy } from './basic/groupHierarchyStudy';
+import { uvTextureStudy } from './basic/uvTextureStudy';
+import { gltfLoaderStudy } from './basic/gltfLoaderStudy';
+import { pbrMaterialStudy } from './basic/pbrMaterialStudy';
 
 /**
  * 所有示例的数组
@@ -42,7 +45,15 @@ export const exampleGroups = [
     id: 'fundamentals',
     title: '基础与核心概念',
     description: '从零搭建场景，理解相机 / 几何体等关键概念。',
-    items: [index, cameraComparison, eulerRotationStudy, groupHierarchyStudy],
+    items: [
+      index,
+      cameraComparison,
+      eulerRotationStudy,
+      groupHierarchyStudy,
+      uvTextureStudy,
+      gltfLoaderStudy,
+      pbrMaterialStudy,
+    ],
   },
   {
     id: 'lighting-materials',
