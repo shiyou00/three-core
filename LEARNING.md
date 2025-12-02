@@ -25,6 +25,7 @@
 | UV 坐标与纹理贴图 | `src/examples/basic/uvTextureStudy.js` | 深入理解 UV 坐标和纹理贴图：UV 坐标的基本概念（0-1 范围）、如何设置和修改 UV 坐标、纹理贴图的加载和使用、纹理的重复（repeat）、偏移（offset）、旋转（rotation）等属性、不同几何体的 UV 坐标分布、通过 GUI 实时调整纹理参数。 |
 | GLTF 模型加载 | `src/examples/basic/gltfLoaderStudy.js` | 深入理解 GLTF 模型加载：GLTF 格式的基本概念、使用 GLTFLoader 加载模型、模型加载的异步处理、模型的显示和定位、模型的动画播放（AnimationMixer）、模型的材质和纹理、通过 GUI 控制模型位置、旋转、缩放和动画。 |
 | PBR 材质进阶 | `src/examples/basic/pbrMaterialStudy.js` | 学习 PBR 材质高级特性：纹理贴图、环境贴图、MeshPhysicalMaterial 清漆层 (clearcoat)、透光率 (transmission)、厚度 (thickness)、衰减 (attenuation)；创建多个对比球体并加载外部 GLTF 模型 (KnightCharacter.gltf)，实战演练材质替换与参数调优。 |
+| Sprite 精灵模型 | `src/examples/basic/spriteStudy.js` | 深入理解 Sprite（精灵）对象：Sprite 的基本概念和特点（始终面向相机）、使用 SpriteMaterial 创建 Sprite、不同类型的 Sprite（文字标签、图标、粒子效果）、使用 Canvas 创建动态 Sprite、使用纹理创建 Sprite、通过 GUI 控制 Sprite 的属性。 |
 
 **要点：**
 - `useMemo` + 示例数组管理场景切换。
@@ -33,6 +34,7 @@
 - Group 是 Object3D 的子类，可以包含多个子对象；Group 的变换会应用到所有子对象；Group 可以嵌套形成层级结构；使用 Group 可以方便地组织和管理复杂的场景。
 - UV 坐标是 2D 坐标，范围通常是 0-1，用于将纹理映射到几何体表面；U 轴对应纹理的水平方向，V 轴对应纹理的垂直方向；每个顶点都有对应的 UV 坐标，决定纹理在顶点处的采样位置；可以通过修改 UV 坐标实现纹理的拉伸、重复、翻转等效果。
 - GLTF 是 Khronos Group 开发的 3D 模型格式，广泛用于 Web 3D 应用；GLTFLoader 用于加载 .gltf 和 .glb 格式的模型文件；模型加载是异步的，需要使用 Promise 或回调函数处理；GLTF 模型可以包含网格、材质、纹理、动画等多种资源；可以使用 AnimationMixer 播放模型中的动画。
+- Sprite 是一种始终面向相机的 2D 对象，常用于显示图标、标签、粒子效果等；Sprite 使用 SpriteMaterial 材质，可以设置纹理、颜色、透明度等；Sprite 的 scale 属性控制大小，不受相机距离影响（除非手动计算）；使用 Canvas 可以动态创建 Sprite 纹理，实现文字标签等功能；Sprite 的性能很好，适合大量使用（如粒子系统）。
 - MeshPhysicalMaterial 支持 clearcoat、transmission、thickness 等高级属性，可模拟汽车油漆、玻璃、水晶等材质；环境贴图 (scene.environment) 能显著提升 PBR 材质的反射/折射真实感；PMREMGenerator 可将 equirect 纹理转换为环境贴图。
 
 ---
@@ -81,10 +83,14 @@
 | --- | --- | --- |
 | OrbitControls 学习 | `src/examples/basic/orbitControlsStudy.js` | 系统梳理 OrbitControls 配置：阻尼、旋转/缩放/平移限制、键盘/鼠标/触摸映射、事件监听（start/change/end）。 |
 | GUI 控制面板 | `src/examples/basic/guiShowcase.js` | 使用 lil-gui 控制材质、灯光、动画参数；面板分组 (材质/灯光/动画) 并提供 DOM 小贴士。 |
+| 后处理 EffectComposer | `src/examples/basic/postProcessingStudy.js` | 深入理解后处理系统：EffectComposer 的基本概念、RenderPass 基础渲染通道、Bloom 发光效果、SSAO 屏幕空间环境光遮蔽、FXAA 快速抗锯齿、OutputPass 色调映射、如何组合多个后处理效果、通过 GUI 控制后处理参数。 |
+| 射线拾取 Raycaster | `src/examples/basic/raycastingStudy.js` | 深入理解射线拾取系统：Raycaster 的基本概念和使用方法、鼠标点击拾取模型、鼠标悬停高亮效果、多对象拾取、屏幕坐标到世界坐标的转换、相交结果按距离排序、通过 GUI 控制射线拾取参数、显示拾取信息（对象名称、位置等）。 |
 
 **加分点：**
 - GUI 调参时注意在清理阶段 `gui.destroy()`。
 - OrbitControls 启用阻尼后需在动画循环中调用 `controls.update()`。
+- EffectComposer 用于在渲染完成后对画面进行后处理；RenderPass 是基础渲染通道，必须作为第一个 Pass；后处理效果按添加顺序依次执行，顺序很重要；后处理会消耗性能，需要根据设备性能选择合适的效果。
+- Raycaster 用于检测鼠标点击或触摸与 3D 对象的交互；通过将屏幕坐标转换为归一化设备坐标（NDC）来创建射线；`raycaster.intersectObjects()` 返回与射线相交的对象数组，按距离排序；可以设置拾取层级，只拾取特定类型的对象；鼠标悬停高亮是常见的交互模式。
 
 ---
 

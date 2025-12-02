@@ -21,6 +21,12 @@ import { groupHierarchyStudy } from './basic/groupHierarchyStudy';
 import { uvTextureStudy } from './basic/uvTextureStudy';
 import { gltfLoaderStudy } from './basic/gltfLoaderStudy';
 import { pbrMaterialStudy } from './basic/pbrMaterialStudy';
+import { spriteStudy } from './basic/spriteStudy';
+import { postProcessingStudy } from './basic/postProcessingStudy';
+import { raycastingStudy } from './basic/raycastingStudy';
+import { css3dRaycastingStudy } from './basic/css3dRaycastingStudy';
+import { keyframeAnimationStudy } from './basic/keyframeAnimationStudy';
+import { tweenAnimationStudy } from './basic/tweenAnimationStudy';
 
 /**
  * 所有示例的数组
@@ -53,6 +59,7 @@ export const exampleGroups = [
       uvTextureStudy,
       gltfLoaderStudy,
       pbrMaterialStudy,
+      spriteStudy,
     ],
   },
   {
@@ -77,7 +84,13 @@ export const exampleGroups = [
     id: 'tools-interaction',
     title: '交互与工具',
     description: 'OrbitControls、GUI 调参等开发必备工具。',
-    items: [orbitControlsStudy, guiShowcase],
+    items: [orbitControlsStudy, guiShowcase, postProcessingStudy, raycastingStudy, css3dRaycastingStudy],
+  },
+  {
+    id: 'animation',
+    title: '动画系统',
+    description: '关键帧动画、动画混合等动画相关技术。',
+    items: [keyframeAnimationStudy, tweenAnimationStudy],
   },
 ];
 
