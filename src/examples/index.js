@@ -27,6 +27,8 @@ import { raycastingStudy } from './basic/raycastingStudy';
 import { css3dRaycastingStudy } from './basic/css3dRaycastingStudy';
 import { keyframeAnimationStudy } from './basic/keyframeAnimationStudy';
 import { tweenAnimationStudy } from './basic/tweenAnimationStudy';
+import { threeDMapStudy } from './basic/threeDMapStudy';
+import { chinaMap3DStudy } from './basic/chinaMap3DStudy';
 
 /**
  * 所有示例的数组
@@ -91,6 +93,12 @@ export const exampleGroups = [
     title: '动画系统',
     description: '关键帧动画、动画混合等动画相关技术。',
     items: [keyframeAnimationStudy, tweenAnimationStudy],
+  },
+  {
+    id: 'applications',
+    title: '应用案例',
+    description: '3D 地图、可视化等实际应用场景。',
+    items: [threeDMapStudy, chinaMap3DStudy],
   },
 ];
 
